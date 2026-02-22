@@ -9,7 +9,7 @@ from datetime import datetime
 from urllib.parse import urlparse
 
 # ==========================================
-# 1. DATABASE MANAGEMENT (Robust & Error-Proof)
+# 1. DATABASE MANAGEMENT
 # ==========================================
 def init_db():
     """Initialize database with correct schema."""
@@ -82,7 +82,7 @@ def get_user_history(username):
 init_db()
 
 # ==========================================
-# 2. INTELLIGENCE ENGINE (The "Genius" Logic)
+# 2. INTELLIGENCE ENGINE 
 # ==========================================
 @st.cache_resource
 def get_model():
@@ -104,7 +104,7 @@ CONCEPTS = {
 }
 
 # --- B. REPUTATION KNOWLEDGE BASE ---
-# Trusted domains to prevent False Positives (The "BookMyShow" Fix)
+# Trusted domains to prevent False Positives 
 TRUSTED_DOMAINS = {
     'google.com', 'youtube.com', 'facebook.com', 'amazon.com', 'aws.amazon.com', 'microsoft.com', 
     'github.com', 'linkedin.com', 'razorpay.com', 'paypal.com', 'hdfcbank.com', 'icicibank.com', 
@@ -194,7 +194,7 @@ def render_login():
         
         tab1, tab2 = st.tabs(["🔐 Login", "📝 Register"])
         
-        # --- LOGIN TAB (Unchanged) ---
+        # --- LOGIN TAB  ---
         with tab1:
             with st.form("login"):
                 u = st.text_input("Username")
@@ -206,7 +206,7 @@ def render_login():
                         st.rerun()
                     else: st.error("❌ Invalid Credentials")
         
-        # --- REGISTER TAB (Updated) ---
+        # --- REGISTER TAB  ---
         with tab2:
             with st.form("reg"):
                 nu = st.text_input("New Username")
@@ -339,7 +339,7 @@ def render_dashboard():
                     
                     if alerts: st.warning(f"**⚠️ Detected Threats:** {', '.join(alerts)}")
                     
-                    # 8. DETAILED FEATURE TABLE (Updated Logic)
+                    # 8. DETAILED FEATURE TABLE 
                     st.subheader("📊 Feature Analysis Report")
                     
                     # Logic: If Verdict is Phishing but Keywords are 0, we label it as "AI Pattern Detected"
@@ -403,6 +403,7 @@ if __name__ == "__main__":
         render_dashboard()
     else:
         render_login()
+
 
 
 
